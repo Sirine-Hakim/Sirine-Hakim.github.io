@@ -30,7 +30,10 @@ h1{font-size:clamp(44px,9vw,92px);line-height:1.1;font-weight:800;background:lin
 .type{height:44px;margin:14px 0;font-size:26px;font-weight:600;color:var(--ink)}
 .type::after{content:"";display:inline-block;width:3px;height:1.1em;margin-left:4px;background:var(--pink);vertical-align:-4px;animation:b 1s steps(1) infinite}
 @keyframes b{50%{opacity:0}}
-.lead{max-width:680px;color:var(--mute);font-size:20px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%;max-width:760px;margin-top:8px}
+.stat{flex:1 1 200px;background:rgba(91,91,214,.07);border:1px solid var(--line);border-radius:20px;padding:22px 18px;text-align:center}
+.stat b{display:block;font-size:44px;font-weight:800;line-height:1.1;color:var(--brand)}
+.stat span{display:block;margin-top:6px;color:var(--mute);font-size:16px}
 .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 .btn{padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff}
 .btn.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
@@ -76,7 +79,11 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
   <p class="hello">Bonjour, je suis</p>
   <h1>Sirine Hakim</h1>
   <div class="type" id="type" aria-live="off"></div>
-  <p class="lead">Ingénieure IA / GenAI. Je conçois des applications full-stack basées sur des LLM, de la création des pipelines RAG à l’évaluation de leurs performances. Disponible immédiatement pour un CDI.</p>
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Expériences professionnelles</span></div>
+    <div class="stat"><b>3</b><span>Stages réalisés</span></div>
+    <div class="stat"><b>CDI</b><span>Disponible immédiatement</span></div>
+  </div>
   <div class="btns">
     <a class="btn" href="#contact">Me contacter</a>
     <a class="btn alt" href="#experiences">Voir mon parcours</a>
@@ -84,32 +91,9 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
 </header>
 
 <section class="s" id="apropos">
-  
-  <p>
-    Ingénieure en <strong>Intelligence Artificielle</strong>,
-    spécialisée en <strong>IA générative (GenAI), LLM et systèmes RAG</strong>,
-    je conçois et développe des solutions intelligentes, performantes
-    et évolutives, de la conception à l'industrialisation.
-  </p>
-
-  <p>
-    Forte d'une expérience en développement d'applications basées sur
-    les LLM, en conception et évaluation de pipelines RAG, ainsi qu'en
-    <strong>Machine Learning et Deep Learning</strong>, je combine
-    expertise en IA, ingénierie logicielle et pratiques MLOps pour
-    transformer des problématiques complexes en solutions concrètes
-    à forte valeur ajoutée.
-  </p>
-
-  <p>
-    Curieuse, rigoureuse et orientée résultats, je suis particulièrement
-    motivée par les défis liés à l'innovation en IA et au développement
-    de systèmes intelligents répondant à des enjeux métiers réels.
-  </p>
-
-  
-<p>Passionnée aussi par l'IA agentique, je souhaite contribuer au développement d'agents intelligents autonomes capables de raisonner, d'agir et de collaborer pour résoudre des problèmes complexes.</p>
-
+  <h2>À propos</h2>
+  <p>Ingénieure IA / GenAI, je conçois et déploie des applications basées sur des LLM de bout en bout : pipelines RAG, évaluation rigoureuse du retriever et du générateur (Hit@k, MRR, BERTScore, DeepEval), puis mise en production avec FastAPI, Docker et CI/CD. Chez Covaloris, j’ai mené une plateforme d’évaluation RAG du POC au MVP, sur un corpus de 2 990 documents.</p>
+  <p>Mon parcours repose sur la donnée. Pendant près de cinq ans, j’ai été Data Engineer et Data Analyst dans le secteur pharmaceutique : pipelines ETL, environnements Linux / HPC, analyses cliniques. Cette base me guide aujourd’hui en machine learning et en deep learning, de la prédiction de la réponse médicamenteuse (9 modèles comparés) à l’optimisation par GNN-DQN, qui réduit la latence de 70,2 % par rapport à une stratégie aléatoire.</p>
   <div class="tags"><span>Français (C1)</span><span>Anglais (B2)</span><span>Paris, Île-de-France</span></div>
 </section>
 
