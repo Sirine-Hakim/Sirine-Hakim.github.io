@@ -57,6 +57,10 @@ p+p{margin-top:14px}
 footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:760px){nav{flex-direction:column;gap:10px;padding:12px 5vw}nav ul{gap:18px;width:100%}.photo{width:190px;height:190px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.type::after{animation:none}}
+.stat.info{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.stat.info p{margin:0}
+.stat.info span{margin:0 0 2px;font-size:15px}
+.stat.info b{font-size:30px}
 </style>
 </head>
 <body>
@@ -80,10 +84,13 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
   <h1>Sirine Hakim</h1>
   <div class="type" id="type" aria-live="off"></div>
   <div class="stats">
-    <div class="stat"><b>4</b><span>Expériences professionnelles</span></div>
-    <div class="stat"><b>3</b><span>Stages réalisés</span></div>
-    <div class="stat"><b>CDI</b><span>Disponible immédiatement</span></div>
+  <div class="stat"><b>4+</b><span>Expériences professionnelles</span></div>
+  <div class="stat"><b>3</b><span>Stages réalisés</span></div>
+  <div class="stat info">
+    <p><span>Poste recherché</span><b>CDI</b></p>
+    <p><span>Disponibilité</span><b>Immédiat</b></p>
   </div>
+</div>
   <div class="btns">
     <a class="btn" href="#contact">Me contacter</a>
     <a class="btn alt" href="#experiences">Voir mon parcours</a>
