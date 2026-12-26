@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sirine Hakim | Ingénieure IA / GenAI</title>
-<meta name="description" content="Portfolio de Sirine Hakim, ingénieure IA / GenAI : LLM, RAG, LangChain, Python, FastAPI, Docker.">
+<meta name="description" content="Portfolio de Sirine Hakim, ingénieure IA / GenAI : LLM, RAG, IA agentique, LangChain, LangGraph, Python, FastAPI, Docker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -25,9 +25,10 @@ a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4
 .photo{width:240px;height:240px;border-radius:50%;border:4px solid var(--brand);padding:8px;display:grid;place-items:center;overflow:hidden;background:var(--card)}
 .photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .photo span{font-size:72px;font-weight:800;color:var(--brand)}
+.photo img+span{display:none}
 .hello{margin-top:28px;color:var(--mute);letter-spacing:.04em;font-size:22px}
 h1{font-size:clamp(44px,9vw,92px);line-height:1.1;font-weight:800;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.type{height:44px;margin:14px 0;font-size:26px;font-weight:600;color:var(--ink)}
+.type{min-height:44px;margin:14px 0;font-size:clamp(20px,5vw,26px);font-weight:600}
 .type::after{content:"";display:inline-block;width:3px;height:1.1em;margin-left:4px;background:var(--pink);vertical-align:-4px;animation:b 1s steps(1) infinite}
 @keyframes b{50%{opacity:0}}
 .stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%;max-width:980px;margin-top:8px}
@@ -36,9 +37,13 @@ h1{font-size:clamp(44px,9vw,92px);line-height:1.1;font-weight:800;background:lin
 .stat span{display:block;margin-top:6px;color:var(--mute);font-size:16px}
 .ic{width:30px;height:30px;margin:0 auto 8px;display:block;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .stat.info{display:flex;flex-direction:column;justify-content:center;gap:12px}
-.stat.info p{margin:0}
 .stat.info span{margin:0 0 2px;font-size:15px}
 .stat.info b{font-size:30px}
+.hero .stat:not(.info){display:flex;flex-direction:column;justify-content:center}
+.hero .stat b{white-space:nowrap}
+.hero .stat.info{flex-basis:100%}
+.stat.info .roles{justify-content:center;margin-top:6px}
+.stat.info .roles span{margin:0;color:var(--brand)}
 a.stat{text-decoration:none;color:inherit}
 .stat.tel{display:flex;flex-direction:column;justify-content:center}
 .stat.tel b{font-size:21px;line-height:1.3}
@@ -61,11 +66,12 @@ p+p{margin-top:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .card h3{font-size:19px;margin-bottom:10px;color:var(--brand)}
 .card.pub{border-left:4px solid var(--pink)}
+.more{display:inline-block;margin-top:16px;font-weight:600;color:var(--brand)}
 .contact{text-align:center}
-.contact .stats{margin-top:24px}
+.contact .stats{margin:24px auto 0}
 .contact .stat{flex:0 1 320px}
 footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media (max-width:760px){nav{flex-direction:column;gap:10px;padding:12px 5vw}nav ul{gap:18px;width:100%}.photo{width:190px;height:190px}}
+@media (max-width:760px){nav{flex-direction:column;gap:10px;padding:12px 5vw}nav ul{gap:18px;width:100%}.photo{width:190px;height:190px}html{scroll-padding-top:120px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.type::after{animation:none}}
 </style>
 </head>
@@ -88,32 +94,38 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
   <div class="photo"><img src="photo.jpg" alt="Portrait de Sirine Hakim" onerror="this.remove()"><span aria-hidden="true">SH</span></div>
   <p class="hello">Bonjour, je suis</p>
   <h1>Sirine Hakim</h1>
-  <div class="type" id="type" aria-live="off"></div>
+  <div class="type" id="type"></div>
   <div class="stats">
     <div class="stat">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-      <b>4+</b><span>Expériences professionnelles</span>
+      <b>&gt; 1 an</b><span>d’expérience professionnelle</span>
     </div>
     <div class="stat">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
       <b>3</b><span>Stages réalisés</span>
     </div>
+    <div class="stat">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+      <b>2</b><span>Projets réalisés</span>
+    </div>
     <div class="stat info">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-      <p><span>Poste recherché</span><b>CDI</b></p>
-      <p><span>Disponibilité</span><b>Immédiat</b></p>
+      <p><span>Type de contrat recherché</span><b>CDI</b></p>
+      <div><span>Poste recherché</span>
+        <div class="tags roles"><span>Ingénieure IA / GenAI &amp; IA agentique</span><span>Data Scientist</span><span>Data Engineer</span><span>Ingénieure R&amp;D</span><span>Ingénieure Data Health</span></div>
+      </div>
+      <p><span>Disponibilité</span><b>Immédiate</b></p>
     </div>
   </div>
   <div class="btns">
     <a class="btn" href="#contact">Me contacter</a>
-    <a class="btn alt" href="#experiences">Voir mon parcours</a>
+    <a class="btn alt" href="#projets">Voir mes projets</a>
   </div>
 </header>
 
 <section class="s" id="apropos">
   <h2>À propos</h2>
-  <p>Ingénieure IA / GenAI, je conçois et déploie des applications basées sur des LLM de bout en bout : pipelines RAG, évaluation rigoureuse du retriever et du générateur (Hit@k, MRR, BERTScore, DeepEval), puis mise en production avec FastAPI, Docker et CI/CD. Chez Covaloris, j’ai mené une plateforme d’évaluation RAG du POC au MVP, sur un corpus de 2 990 documents.</p>
-  <p>Mon parcours repose sur la donnée. Pendant près de cinq ans, j’ai été Data Engineer et Data Analyst dans le secteur pharmaceutique : pipelines ETL, environnements Linux / HPC, analyses cliniques. Cette base me guide aujourd’hui en machine learning et en deep learning, de la prédiction de la réponse médicamenteuse (9 modèles comparés) à l’optimisation par GNN-DQN, qui réduit la latence de 70,2 % par rapport à une stratégie aléatoire.</p>
+  <p>Ingénieure IA / GenAI, je couvre l’ensemble du cycle de développement de solutions basées sur les LLM : conception de pipelines RAG, évaluation, développement full-stack et industrialisation. Passionnée par l’IA agentique, je développe aussi des systèmes multi-agents autonomes et des solutions intelligentes à forte valeur ajoutée.</p>
   <div class="tags"><span>Français (C1)</span><span>Anglais (B2)</span><span>Paris, Île-de-France</span></div>
 </section>
 
@@ -121,66 +133,82 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
   <h2>Expériences</h2>
   <div class="tl">
     <div class="job">
-      <h3>Ingénieure GenAI (stage)</h3>
-      <p class="meta">Covaloris, France · 06/2026 – 10/2026</p>
+      <h3>Ingénieure GenAI (stage de fin d’études)</h3>
+      <p class="meta">Covaloris, France, 06/2026 – 10/2026</p>
       <ul>
         <li>Pipeline RAG sur un corpus financier de 2 990 documents : ingestion, chunking, embeddings MiniLM, indexation FAISS.</li>
         <li>Chatbot RAG avec Streamlit et LLM locaux (Gemma, Qwen, Mistral, Llama) via Ollama.</li>
-        <li>Framework d’évaluation RAG à 3 niveaux (retrieval, génération, end-to-end) avec Hit@k, MRR, BERTScore et DeepEval.</li>
-        <li>Plateforme full-stack d’évaluation avec Next.js, FastAPI et PostgreSQL, déployée avec Docker et CI/CD.</li>
-        <li>Du POC au MVP : configuration optimale top-K = 3, latence de 15,4 s et 312 tokens économisés.</li>
+        <li>Framework d’évaluation à 3 niveaux (retrieval, génération, end-to-end) : Hit@5 = 0,833, Faithfulness = 0,978, Recall = 0,933.</li>
+        <li>Plateforme full-stack d’évaluation RAG avec React, Next.js, FastAPI, SQLAlchemy et PostgreSQL.</li>
+        <li>Déploiement avec Docker, CI/CD et GitHub Actions, synchronisation automatisée des index via API REST.</li>
+        <li>Du POC au MVP, avec benchmark (top-k, prompts, reranking) : top-K = 3 offre la meilleure latence et le meilleur coût (15,4 s et 312 tokens).</li>
       </ul>
       <div class="tags"><span>RAG</span><span>FAISS</span><span>Ollama</span><span>FastAPI</span><span>Next.js</span><span>Docker</span></div>
     </div>
     <div class="job">
       <h3>Ingénieure R&amp;D IA / Deep Learning (stage)</h3>
-      <p class="meta">ETIS, ENSEA et CY Cergy-Paris, France · 11/2025 – 03/2026</p>
+      <p class="meta">ETIS, ENSEA et CY Cergy-Paris, France, 11/2025 – 03/2026</p>
       <ul>
-        <li>Modèle GNN-DQN sous PyTorch pour optimiser la QoS de l’offloading de tâches IoT (Edge, Fog, Cloud).</li>
+        <li>Modèle GNN-DQN (Python, PyTorch, Linux) pour optimiser la QoS de l’offloading de 1 000 tâches IoT.</li>
+        <li>Préparation de données JSON représentant 9 features des nœuds (Edge, Fog, Cloud).</li>
         <li>Intégration de LangChain et d’une API LLM pour expliquer les décisions d’offloading.</li>
-        <li>Benchmark sur RayCloudSim : latence de 2,64 s, soit 70,2 % de moins que la stratégie aléatoire.</li>
+        <li>Benchmark sur RayCloudSim : latence réduite à 2,64 s (-70,2 % par rapport à la stratégie aléatoire).</li>
       </ul>
       <div class="tags"><span>PyTorch</span><span>GNN</span><span>DQN</span><span>LangChain</span></div>
     </div>
     <div class="job">
       <h3>Data Engineer &amp; Data Analyst (CDI)</h3>
-      <p class="meta">CNPV, secteur pharma, Tunisie · 09/2019 – 03/2024</p>
+      <p class="meta">CNPV, secteur pharma, Tunisie, 01/2023 – 03/2024</p>
       <ul>
         <li>Pipelines ETL automatisés en Bash pour l’analyse de données pharmacogénétiques.</li>
-        <li>Traitement de gros datasets dans des environnements Linux / HPC.</li>
-        <li>Analyse de données cliniques avec Pandas et NumPy, visualisation sous Power BI pour des études de bioéquivalence.</li>
+        <li>Analyse de gros datasets de patients dans des environnements Linux / HPC.</li>
+        <li>Analyse de données cliniques (Pandas, NumPy) et visualisation Power BI pour des études de bioéquivalence.</li>
+        <li>Analyses statistiques sous R : courbes pharmacocinétiques (AUC) et calcul du R².</li>
       </ul>
-      <div class="tags"><span>Bash</span><span>Linux / HPC</span><span>Pandas</span><span>Power BI</span></div>
+      <div class="tags"><span>Bash</span><span>Linux / HPC</span><span>Pandas</span><span>Power BI</span><span>R</span></div>
     </div>
     <div class="job">
-      <h3>Ingénieure Machine Learning (stage)</h3>
-      <p class="meta">ENSI et IPT, Tunisie · 03/2022 – 12/2022</p>
+      <h3>Ingénieure Machine Learning (stage de fin d’études)</h3>
+      <p class="meta">ENSI et IPT, Tunisie, 03/2022 – 12/2022</p>
       <ul>
-        <li>Benchmark de 9 modèles de ML pour prédire la réponse médicamenteuse de patients atteints de troubles mentaux : meilleure accuracy de 0,73 avec l’arbre de décision.</li>
+        <li>Benchmark de 9 modèles pour prédire la réponse médicamenteuse de 652 patients (80 gènes, 109 variations génétiques).</li>
+        <li>Imputation KNN, MinMaxScaler, tuning des hyperparamètres par Grid et Random Search.</li>
+        <li>Meilleur modèle : arbre de décision, accuracy de 0,73.</li>
       </ul>
-      <div class="tags"><span>Scikit-learn</span><span>SQL</span><span>Hyperparameter tuning</span></div>
+      <div class="tags"><span>Python</span><span>Scikit-learn</span><span>SQL</span><span>Linux</span></div>
     </div>
   </div>
 </section>
 
 <section class="s" id="projets">
   <h2>Projets</h2>
-  <div class="card">
-    <h3>Plateforme Lakehouse d’analyse d’avis clients</h3>
-    <p class="meta">ENSEA et CY Cergy, France · 01/2026 – 03/2026</p>
-    <p>Architecture Lakehouse pour traiter des avis Amazon, avec analyse de sentiment et résumé automatique grâce à Hugging Face et LangChain.</p>
-    <div class="tags"><span>Kafka</span><span>PySpark</span><span>Delta Lake</span><span>Airflow</span><span>Docker</span><span>Hugging Face</span></div>
+  <div class="grid">
+    <article class="card">
+      <h3>DataSentinel AI : IA agentique pour le DataOps</h3>
+      <p class="meta">12/2026</p>
+      <p>Plateforme multi-agents dédiée à la détection d’anomalies, à l’analyse des causes racines et à l’investigation automatisée des incidents de données.</p>
+      <div class="tags"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>MCP</span><span>Tool Calling</span><span>ReAct</span><span>A2A</span><span>SQLite</span><span>Pytest</span><span>GitHub Actions</span></div>
+      <a class="more" href="https://github.com/Sirine-Hakim/Agentic-dataops-ai" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+    <article class="card">
+      <h3>Plateforme Lakehouse d’analyse d’avis clients</h3>
+      <p class="meta">ENSEA et CY Cergy, 01/2026 – 03/2026</p>
+      <p>Architecture Lakehouse pour traiter des avis Amazon (Kaggle), avec analyse de sentiment et résumé automatique via Hugging Face et LangChain.</p>
+      <div class="tags"><span>Kafka</span><span>PySpark</span><span>Delta Lake</span><span>Airflow</span><span>Docker</span><span>Hugging Face</span><span>LangChain</span></div>
+      <a class="more" href="https://github.com/Sirine-Hakim/Amazon-lakehouse" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
   </div>
 </section>
 
 <section class="s" id="competences">
   <h2>Compétences</h2>
   <div class="grid">
-    <div class="card"><h3>GenAI &amp; LLM</h3><div class="tags"><span>RAG</span><span>LLM</span><span>Gemini</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>Hugging Face</span><span>Prompt engineering</span><span>FAISS</span></div></div>
-    <div class="card"><h3>Full-stack &amp; MLOps</h3><div class="tags"><span>FastAPI</span><span>API REST</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Git</span><span>PostgreSQL</span><span>AWS</span></div></div>
+    <div class="card"><h3>GenAI, LLM &amp; IA agentique</h3><div class="tags"><span>RAG</span><span>LLM</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>Hugging Face</span><span>FAISS</span><span>ReAct</span><span>MCP</span><span>A2A</span></div></div>
+    <div class="card"><h3>Full-stack &amp; MLOps</h3><div class="tags"><span>FastAPI</span><span>API REST</span><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>AWS</span></div></div>
     <div class="card"><h3>ML &amp; Deep Learning</h3><div class="tags"><span>Régression</span><span>Classification</span><span>Clustering</span><span>PyTorch</span><span>Scikit-learn</span><span>TensorFlow</span><span>GNN</span><span>DQN</span></div></div>
-    <div class="card"><h3>Data Engineering</h3><div class="tags"><span>ETL</span><span>PySpark</span><span>Kafka</span><span>Delta Lake</span><span>Airflow</span><span>SQL</span><span>NoSQL</span></div></div>
-    <div class="card"><h3>Langages &amp; environnements</h3><div class="tags"><span>Python</span><span>C++</span><span>Bash</span><span>Linux</span><span>HPC</span></div></div>
+    <div class="card"><h3>Data Engineering &amp; Big Data</h3><div class="tags"><span>ETL</span><span>PySpark</span><span>Kafka</span><span>Delta Lake</span><span>Airflow</span><span>SQL</span><span>NoSQL</span><span>PostgreSQL</span></div></div>
+    <div class="card"><h3>Langages &amp; environnements</h3><div class="tags"><span>Python</span><span>C++</span><span>HTML/CSS</span><span>Bash</span><span>PowerShell</span><span>Linux</span><span>HPC</span><span>R</span></div></div>
+    <div class="card"><h3>Outils</h3><div class="tags"><span>Git / GitHub</span><span>JupyterLab</span><span>VS Code</span><span>Cursor</span><span>Claude Code</span><span>Google Colab</span><span>Kaggle</span></div></div>
   </div>
 </section>
 
@@ -213,7 +241,7 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
 <footer>© 2026 Sirine Hakim</footer>
 
 <script>
-const roles=["Ingénieure IA / GenAI","LLM · RAG · LangChain","Python · FastAPI · Docker"];
+const roles=["Ingénieure IA / GenAI","LLM · RAG · IA agentique","LangChain · LangGraph","Python · FastAPI · Docker"];
 const el=document.getElementById("type");
 if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=roles[0]}
 else{let r=0,i=0,del=false;(function tick(){
