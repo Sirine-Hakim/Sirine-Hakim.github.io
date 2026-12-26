@@ -17,7 +17,7 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:var(--b
 a{color:inherit}
 nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:28px;color:var(--brand);text-decoration:none}
-nav ul{display:flex;gap:28px;list-style:none;padding:0;overflow-x:auto}
+nav ul{display:flex;gap:24px;list-style:none;padding:0;overflow-x:auto;min-width:0}
 nav ul a{text-decoration:none;color:var(--mute);font-weight:500;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
 nav ul a:hover,nav ul a.on{color:var(--brand);border-color:var(--brand)}
 a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
@@ -71,7 +71,8 @@ p+p{margin-top:14px}
 .contact .stats{margin:24px auto 0}
 .contact .stat{flex:0 1 320px}
 footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media (max-width:760px){nav{flex-direction:column;gap:10px;padding:12px 5vw}nav ul{gap:18px;width:100%}.photo{width:190px;height:190px}html{scroll-padding-top:120px}}
+@media (max-width:1000px){nav{flex-direction:column;gap:10px;padding:12px 5vw}nav ul{gap:18px;width:100%}html{scroll-padding-top:120px}}
+@media (max-width:760px){.photo{width:190px;height:190px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.type::after{animation:none}}
 </style>
 </head>
@@ -86,6 +87,7 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
     <li><a href="#projets">Projets</a></li>
     <li><a href="#competences">Compétences</a></li>
     <li><a href="#formations">Formations</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -219,6 +221,30 @@ footer{text-align:center;padding:28px;color:var(--mute);font-size:14px;border-to
     <div class="card"><h3>Master en Informatique, IA &amp; Data Science</h3><p>ENSI (école d’ingénieurs), Tunisie</p><p class="meta">09/2020 – 12/2022</p></div>
     <div class="card pub"><h3>Article de conférence</h3><p>IEEE CoDIT 2026, Bari, Italie</p><p class="meta"><a href="https://doi.org/10.1109/CoDIT70676.2026.11631275" target="_blank" rel="noopener">DOI 10.1109/CoDIT70676.2026.11631275</a></p></div>
     <div class="card pub"><h3>E-poster, CNP Tunisie (2023)</h3><p>« A Supervised ML Approach for Predicting Drug Response in Mental Health Disorders »</p></div>
+  </div>
+</section>
+
+<section class="s" id="certifications">
+  <h2>Certifications</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Introduction to Generative AI</h3>
+      <p>Google Cloud</p>
+      <p class="meta">Badge de formation, 22/12/2026</p>
+      <a class="more" href="https://www.skills.google/public_profiles/20f48a7c-ff19-4963-a7b4-d766a262f798/badges/30515729" target="_blank" rel="noopener">Vérifier le badge</a>
+    </article>
+    <article class="card">
+      <h3>Présentation de l’IA et des agents génératifs</h3>
+      <p>Microsoft Learn</p>
+      <p class="meta">Badge de formation, 23/12/2026</p>
+      <a class="more" href="https://learn.microsoft.com/fr-fr/users/sirinehakim-1239/achievements/dh6g5fej" target="_blank" rel="noopener">Vérifier le badge</a>
+    </article>
+    <article class="card">
+      <h3>Building effective human-agent teams (beta)</h3>
+      <p>Claude Academy</p>
+      <p class="meta">Badge de formation, 24/12/2026</p>
+      <a class="more" href="https://academy.claude.com/verify/811ec2cf2374d516677e1a7411af3a7e" target="_blank" rel="noopener">Vérifier le badge</a>
+    </article>
   </div>
 </section>
 
